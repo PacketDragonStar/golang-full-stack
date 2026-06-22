@@ -23,7 +23,12 @@ export default defineClientConfig({
         const contributors = document.querySelectorAll(".contributor");
         const arr = Array.from(contributors).slice(0, 5).map((n) => (n.textContent || "").replace(",", ""));
         if (arr.length) {
-          contributorsDiv.innerHTML = '<span class="label">Contributors: </span>' + arr.join(", ");
+          contributorsDiv.textContent = "";
+          const label = document.createElement("span");
+          label.className = "label";
+          label.textContent = "Contributors: ";
+          contributorsDiv.appendChild(label);
+          contributorsDiv.appendChild(document.createTextNode(arr.join(", ")));
         }
       }
     });
