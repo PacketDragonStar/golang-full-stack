@@ -12,19 +12,31 @@ export default defineClientConfig({
       const isProd = typeof window !== "undefined" && process.env.NODE_ENV === "production";
       const adsWhitelist = ["/训练营/"];
       if (isProd && adsWhitelist.some((p) => route.path.startsWith(p))) {
-        const s = document.createElement("script");
-        s.async = true;
-        s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5798115398774565";
-        s.crossOrigin = "anonymous";
-        document.head.appendChild(s);
-      }
-      const contributorsDiv = document.querySelector(".contributors");
-      if (contributorsDiv) {
-        const contributors = document.querySelectorAll(".contributor");
-        const arr = Array.from(contributors).slice(0, 5).map((n) => (n.textContent || "").replace(",", ""));
-        if (arr.length) {
-          contributorsDiv.innerHTML = '<span class="label">Contributors: </span>' + arr.join(", ");
+        try {
+          const s = document.createElement("script");
+          s.async = true;
+          s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5798115398774565";
+          s.crossOrigin = "anonymous";
+          s.onerror = () => {
+            console.warn("[ads] Failed to load Google AdSense script");
+          };
+          document.head.appendChild(s);
+        } catch (e) {
+          console.warn("[ads] Error injecting AdSense script:", e);
         }
+      }
+
+      try {
+        const contributorsDiv = document.querySelector(".contributors");
+        if (contributorsDiv) {
+          const contributors = document.querySelectorAll(".contributor");
+          const arr = Array.from(contributors).slice(0, 5).map((n) => (n.textContent || "").replace(",", ""));
+          if (arr.length) {
+            contributorsDiv.innerHTML = '<span class="label">Contributors: </span>' + arr.join(", ");
+          }
+        }
+      } catch (e) {
+        console.warn("[contributors] Error updating contributors section:", e);
       }
     });
   },
