@@ -4,7 +4,6 @@ import { tocPlugin } from '@vuepress/plugin-toc'
 import theme from "./theme.js";
 import { googleAnalyticsPlugin } from '@vuepress/plugin-google-analytics'
 import viteCompression from 'vite-plugin-compression'
-import viteImagemin from 'vite-plugin-imagemin'
 
 export default defineUserConfig({
   base: "/",
@@ -16,13 +15,7 @@ export default defineUserConfig({
     viteOptions: {
       plugins: [
         viteCompression({ algorithm: 'brotliCompress' }),
-        viteCompression({ algorithm: 'gzip' }),
-        viteImagemin({
-          gifsicle: { optimizationLevel: 3 },
-          mozjpeg: { quality: 75 },
-          pngquant: { quality: [0.6, 0.8] },
-          svgo: {}
-        })
+        viteCompression({ algorithm: 'gzip' })
       ]
     },
     vuePluginOptions: {},

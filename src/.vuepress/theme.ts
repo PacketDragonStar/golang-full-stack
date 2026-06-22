@@ -29,7 +29,9 @@ export default hopeTheme({
 
   encrypt: {
     config: {
-      "/demo/encrypt.html": ["1234"],
+      // To encrypt a page, set the password via an environment variable or
+      // remove this section entirely.  Never commit plaintext passwords.
+      // "/demo/encrypt.html": [process.env.VUEPRESS_ENCRYPT_PASSWORD ?? ""],
     },
   },
 
