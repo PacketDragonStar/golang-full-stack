@@ -1,19 +1,23 @@
 import { hopeTheme } from "vuepress-theme-hope";
 import navbar from "./navbar.js";
 import sidebar from "./sidebar.js";
+import { pwaIcon } from "./helpers.js";
+import {
+  SITE_URL, AUTHOR_NAME, AUTHOR_URL, LOGO_PATH, REPO_NAME,
+} from "./constants.js";
 
 export default hopeTheme({
-  hostname: "https://golangguide.top",
+  hostname: SITE_URL,
   author: {
-    name: "小白debug",
-    url: "https://xiaobaidebug.top/",
+    name: AUTHOR_NAME,
+    url: AUTHOR_URL,
   },
 
   iconAssets: "fontawesome-with-brands",
 
-  logo: "/new_logo.png",
+  logo: LOGO_PATH,
 
-  repo: "xiaobaiTech/golang-full-stack",
+  repo: REPO_NAME,
 
   docsDir: "src",
 
@@ -42,7 +46,7 @@ export default hopeTheme({
     // You should generate and use your own comment service
     comment: {
       provider: "Giscus",
-      repo: "xiaobaiTech/golang-full-stack",
+      repo: REPO_NAME,
       repoId: "R_kgDOKcTHvw",
       category: "Announcements",
       categoryId: "DIC_kwDOKcTHv84CZ4fp",
@@ -104,7 +108,7 @@ export default hopeTheme({
     },
 
     seo: {
-      canonical: "https://golangguide.top",
+      canonical: SITE_URL,
       autoDescription: true,
     },
 
@@ -127,28 +131,10 @@ export default hopeTheme({
       },
       manifest: {
         icons: [
-          {
-            src: "/assets/icon/chrome-mask-512.png",
-            sizes: "512x512",
-            purpose: "maskable",
-            type: "image/png",
-          },
-          {
-            src: "/assets/icon/chrome-mask-192.png",
-            sizes: "192x192",
-            purpose: "maskable",
-            type: "image/png",
-          },
-          {
-            src: "/assets/icon/chrome-512.png",
-            sizes: "512x512",
-            type: "image/png",
-          },
-          {
-            src: "/assets/icon/chrome-192.png",
-            sizes: "192x192",
-            type: "image/png",
-          },
+          pwaIcon("/assets/icon/chrome-mask-512.png", "512x512", "maskable"),
+          pwaIcon("/assets/icon/chrome-mask-192.png", "192x192", "maskable"),
+          pwaIcon("/assets/icon/chrome-512.png", "512x512"),
+          pwaIcon("/assets/icon/chrome-192.png", "192x192"),
         ],
         shortcuts: [
           {

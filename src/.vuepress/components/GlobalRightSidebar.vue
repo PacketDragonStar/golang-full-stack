@@ -189,12 +189,6 @@ export default {
   }
 }
 
-/* 暗黑模式适配 */
-html[data-theme='dark'] .mobile-toggle {
-  background: var(--theme-color);
-  color: var(--bg-color-dark);
-}
-
 /* 添加动画效果 */
 .mobile-toggle:hover {
   transform: scale(1.1);
@@ -222,16 +216,6 @@ html[data-theme='dark'] .mobile-toggle {
 .sidebar-item i {
   font-size: 16px;
   margin-bottom: 4px;
-}
-
-/* 暗黑模式样�� */
-html[data-theme='dark'] .global-right-sidebar {
-  background: var(--bg-color-dark);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-html[data-theme='dark'] .sidebar-item {
-  color: var(--text-color-dark);
 }
 
 /* 二维码弹窗样式 */
@@ -267,11 +251,22 @@ html[data-theme='dark'] .sidebar-item {
   color: #666;
 }
 
-html[data-theme='dark'] .qr-content {
+/* Consolidated dark-mode overrides */
+html[data-theme='dark'] .global-right-sidebar {
   background: var(--bg-color-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
+html[data-theme='dark'] .sidebar-item,
 html[data-theme='dark'] .qr-content p {
   color: var(--text-color-dark);
+}
+
+html[data-theme='dark'] .mobile-toggle {
+  color: var(--bg-color-dark);
+}
+
+html[data-theme='dark'] .qr-content {
+  background: var(--bg-color-dark);
 }
 </style> 
